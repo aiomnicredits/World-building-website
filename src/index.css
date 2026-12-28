@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F8F6F1;
+  --color-cream-dark: #EFECE3;
+  --color-forest: #0F1F1B;
+  --color-forest-soft: #172E28;
+  --color-forest-muted: #213D35;
+  --color-accent: #E86A33;
+  --color-accent-hover: #D45822;
+  --color-ink-muted: #52605B;
+  --color-sage-muted: #98ABA5;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  background-color: #F8F6F1;
+  color: #0F1F1B;
+  font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: #F8F6F1;
+  color: #0F1F1B;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1F1B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C463F;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E86A33;
+}
+
+/* Infinite marquee animation */
+@keyframes wb-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.wb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wb-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.wb-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Glassmorphism utilities */
+.glass-pill-light {
+  background: rgba(248, 246, 241, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 31, 27, 0.08);
+}
+
+.glass-pill-dark {
+  background: rgba(15, 31, 27, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-card-dark {
+  background: rgba(15, 31, 27, 0.68);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.45);
+}
+
+/* Soft display shadow for text over golden-hour 3D scenes */
+.hero-text-shadow {
+  text-shadow: 0 4px 32px rgba(15, 31, 27, 0.48), 0 1px 4px rgba(15, 31, 27, 0.35);
+}
+
+@keyframes wb-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.wb-caret {
+  animation: wb-caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wb-marquee-track {
+    animation: none;
+  }
+}
